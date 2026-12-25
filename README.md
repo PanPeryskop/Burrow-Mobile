@@ -8,11 +8,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PanPeryskop/Burrow-Mobile/releases/latest"><img src="docs/images/download-android.svg" height="56" alt="Download for Android"></a>
+  <a href="https://github.com/PanPeryskop/Burrow-Mobile/releases/latest/download/Burrow-android.apk"><img src="docs/images/download-android.svg" height="56" alt="Download for Android"></a>
   <a href="https://github.com/PanPeryskop/burrow#install"><img src="docs/images/download-computer.svg" height="56" alt="Get Burrow for Windows, macOS and Linux"></a>
 </p>
 
 <p align="center">
+  <a href="https://github.com/PanPeryskop/Burrow-Mobile/releases/latest"><img src="https://img.shields.io/github/v/release/PanPeryskop/Burrow-Mobile?style=flat-square&label=release&color=555" alt="Latest release"></a>
   <a href="https://github.com/PanPeryskop/Burrow-Mobile/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/PanPeryskop/Burrow-Mobile/check.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
   <img src="https://img.shields.io/badge/Android-10%20and%20newer-555?style=flat-square" alt="Android 10 and newer">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/PanPeryskop/Burrow-Mobile?style=flat-square&color=555" alt="MIT License"></a>
@@ -123,7 +124,9 @@
 
 ## Install
 
-Android 10 or newer, 64-bit. When the first release is out, download the APK from [Releases](https://github.com/PanPeryskop/Burrow-Mobile/releases) and open it on the phone. Next to it there is a `.sha256` file to check the download.
+Android 10 or newer, 64-bit. Download [Burrow-android.apk](https://github.com/PanPeryskop/Burrow-Mobile/releases/latest/download/Burrow-android.apk) and open it on the phone. Android asks once if it may install apps from your browser.
+
+Older versions and checksums are on the [Releases](https://github.com/PanPeryskop/Burrow-Mobile/releases) page.
 
 ## Bring your servers
 
