@@ -536,7 +536,7 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 [[package]]
 name = "burrow-core"
 version = "1.5.0"
-source = "git+https://github.com/PanPeryskop/burrow?rev=53f541f610b3d77bfefe32ca5c5d5ad5f67cdfc6#53f541f610b3d77bfefe32ca5c5d5ad5f67cdfc6"
+source = "git+https://github.com/PanPeryskop/burrow?branch=main#0f2d205cf7a5db2d8cbd7491614cda8c623c5e15"
 dependencies = [
  "age",
  "anyhow",

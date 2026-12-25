@@ -21,7 +21,7 @@ required-features = ["bindgen"]
 bindgen = ["uniffi/cli"]
 
 [dependencies]
-burrow-core = { git = "https://github.com/PanPeryskop/burrow", rev = "53f541f610b3d77bfefe32ca5c5d5ad5f67cdfc6" }
+burrow-core = { git = "https://github.com/PanPeryskop/burrow", branch = "main" }
 uniffi = { version = "0.33", features = ["tokio"] }
 tokio = { version = "1", features = ["full"] }
 anyhow = "1"
@@ -31,7 +31,7 @@ serde_json = { version = "1", features = ["preserve_order"] }
 shell-words = "1"
 
 [dev-dependencies]
-burrow-core = { git = "https://github.com/PanPeryskop/burrow", rev = "53f541f610b3d77bfefe32ca5c5d5ad5f67cdfc6", features = ["testing"] }
+burrow-core = { git = "https://github.com/PanPeryskop/burrow", branch = "main", features = ["testing"] }
 
 [profile.release]
 lto = "fat"

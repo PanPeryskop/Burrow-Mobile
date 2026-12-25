@@ -168,6 +168,7 @@ androidComponents.onVariants { variant ->
     val libraries = tasks.register<CargoLibraries>("cargoLibraries$name") {
         crate = rustDir
         sources.from(rustDir.dir("src"), rustDir.file("Cargo.toml"), rustDir.file("Cargo.lock"), rustDir.dir(".cargo"))
+        if (rustDir.file(".cargo/config.toml").asFile.exists()) sources.from(rootDir.resolve("../burrow/core/src"), rootDir.resolve("../burrow/core/Cargo.toml"))
         targets = listOf("arm64-v8a", "x86_64")
         profile = if (fast) "quick" else "release"
         platform = minAndroid
