@@ -70,13 +70,12 @@ jobs:
 
       - name: Verify and checksum
         run: |
-          v="${GITHUB_REF_NAME#v}"
           mkdir dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/Burrow-$v.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "dist/Burrow-$v.aab"
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "dist/Burrow-$v.apk"
-          "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 "dist/Burrow-$v.apk"
-          jarsigner -verify "dist/Burrow-$v.aab" | grep -q "jar verified"
+          cp app/build/outputs/apk/release/app-release.apk dist/Burrow-android.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/Burrow-android.aab
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs dist/Burrow-android.apk
+          "$ANDROID_HOME/build-tools/37.0.0/zipalign" -c -P 16 4 dist/Burrow-android.apk
+          jarsigner -verify dist/Burrow-android.aab | grep -q "jar verified"
           cd dist
           for f in *; do sha256sum "$f" > "$f.sha256"; done
 
