@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/header.png" width="880" alt="Burrow for Android">
+  <img src="docs/images/header.svg" width="880" alt="Burrow for Android. A server turns red, one tap on Restart brings it back">
 </p>
 
 <p align="center">
@@ -8,42 +8,118 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PanPeryskop/Burrow-Mobile/releases/latest"><img src="docs/images/download-android.svg" height="56" alt="Download for Android"></a>
+  <a href="https://github.com/PanPeryskop/burrow#install"><img src="docs/images/download-computer.svg" height="56" alt="Get Burrow for Windows, macOS and Linux"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/PanPeryskop/Burrow-Mobile/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/PanPeryskop/Burrow-Mobile/check.yml?branch=main&style=flat-square&label=tests" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/Android-10%20and%20newer-555?style=flat-square" alt="Android 10 and newer">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/PanPeryskop/Burrow-Mobile?style=flat-square&color=555" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/home.webp" width="24%" alt="The list of servers, each with its own shape and colour">
-  <img src="docs/images/terminal.webp" width="24%" alt="A terminal with keys for Ctrl, Esc and arrows above the keyboard">
-  <img src="docs/images/watch.webp" width="24%" alt="A stopped service with Restart and Logs buttons">
-  <img src="docs/images/server.webp" width="24%" alt="Load, memory and disk of one server">
+  <a href="#features">Features</a> ·
+  <a href="#a-server-went-down-and-you-are-not-at-home">Alerts</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#bring-your-servers">Bring your servers</a> ·
+  <a href="#your-data">Your data</a> ·
+  <a href="#build-it-yourself">Build it yourself</a>
+</p>
+
+<br>
+
+<p align="center">
+  <img src="docs/images/home.webp" width="31%" alt="The list of servers, each with its own shape and colour">
+  <img src="docs/images/terminal.webp" width="31%" alt="A command is typed in a terminal and shows running services and recent requests. Keys for Ctrl, Esc and arrows are above the keyboard">
+  <img src="docs/images/server.webp" width="31%" alt="Load, memory and disk of one server">
 </p>
 
 ## Features
 
-| | |
-| --- | --- |
-| **Terminals** | Fast, with keys the phone keyboard lacks, an arrow pad, pinch to zoom, search, snippets and suggestions. They stay connected when you leave the app |
-| **Persistent terminals** | Run on the server in tmux, so nothing is lost when the train enters a tunnel |
-| **Alerts** | A notification when a server goes down, a service stops, a disk fills up or a certificate is about to end, with **Restart** and **Logs** right in it |
-| **Apps** | Status, logs, restart and rollback of apps deployed with Burrow on the computer |
-| **Files** | Browse, edit, download, upload, share to a server from any app |
-| **Tunnels** | Open a web panel hidden behind a server in the browser of the phone |
-| **Services** | What pm2, Docker and systemd run, with live logs, restart and stop |
-| **Security** | Firewall, root login, fail2ban, updates and keys, each with a button that fixes it |
-| **Many servers** | One command or one scenario on several servers, with the same answers grouped |
-| **Databases** | Tables and rows of PostgreSQL and MySQL, only for reading |
-| **Backups** | Copy a database or a folder to the phone, and put it back |
-| **Sync** | The same servers and keys as on your computers, straight over Wi-Fi or through a shared folder |
-| **Widget and shortcuts** | See if everything is fine without opening the app. Hold the icon to jump into a terminal |
+<table>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/terminal.svg" width="24" height="24" alt=""></td>
+    <td><b>Terminals</b></td>
+    <td>Fast, with keys the phone keyboard lacks, an arrow pad, pinch to zoom, search, snippets and suggestions. They stay connected when you leave the app</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/persistent.svg" width="24" height="24" alt=""></td>
+    <td><b>Persistent terminals</b></td>
+    <td>Run on the server in tmux, so nothing is lost when the train enters a tunnel</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/bell.svg" width="24" height="24" alt=""></td>
+    <td><b>Alerts</b></td>
+    <td>A notification when a server goes down, a service stops, a disk fills up or a certificate is about to end, with <b>Restart</b> and <b>Logs</b> right in it</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/deploy.svg" width="24" height="24" alt=""></td>
+    <td><b>Apps</b></td>
+    <td>Status, logs, restart and rollback of apps deployed with Burrow on the computer</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/files.svg" width="24" height="24" alt=""></td>
+    <td><b>Files</b></td>
+    <td>Browse, edit, download, upload, share to a server from any app</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/tunnel.svg" width="24" height="24" alt=""></td>
+    <td><b>Tunnels</b></td>
+    <td>Open a web panel hidden behind a server in the browser of the phone</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/services.svg" width="24" height="24" alt=""></td>
+    <td><b>Services</b></td>
+    <td>What pm2, Docker and systemd run, with live logs, restart and stop</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/shield.svg" width="24" height="24" alt=""></td>
+    <td><b>Security</b></td>
+    <td>Firewall, root login, fail2ban, updates and keys, each with a button that fixes it</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/snippet.svg" width="24" height="24" alt=""></td>
+    <td><b>Many servers</b></td>
+    <td>One command or one scenario on several servers, with the same answers grouped</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/state.svg" width="24" height="24" alt=""></td>
+    <td><b>Databases</b></td>
+    <td>Tables and rows of PostgreSQL and MySQL, only for reading</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/backup.svg" width="24" height="24" alt=""></td>
+    <td><b>Backups</b></td>
+    <td>Copy a database or a folder to the phone, and put it back</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/sync.svg" width="24" height="24" alt=""></td>
+    <td><b>Sync</b></td>
+    <td>The same servers and keys as on your computers, straight over Wi-Fi or through a shared folder</td>
+  </tr>
+  <tr>
+    <td width="48" align="center"><img src="docs/images/icons/phone.svg" width="24" height="24" alt=""></td>
+    <td><b>Widget and shortcuts</b></td>
+    <td>See if everything is fine without opening the app. Hold the icon to jump into a terminal</td>
+  </tr>
+</table>
 
 ## A server went down and you are not at home
 
-1. The phone tells you: **web-2: nginx stopped**.
-2. Tap **Restart** in the notification. The phone asks you to unlock it first.
-3. Still wrong? **Logs** shows the last lines, and an app deployed with Burrow goes back to its previous version with one button.
+<table>
+  <tr>
+    <td width="62%" valign="middle">
+      <p><b>1. The phone tells you.</b><br>The notification says what broke: nginx stopped on web-1.</p>
+      <p><b>2. Tap Restart.</b><br>Right in the notification or in the app. From the notification the phone asks you to unlock it first.</p>
+      <p><b>3. Still wrong? Open Logs.</b><br>You see the last lines, and an app deployed with Burrow goes back to its previous version with one button.</p>
+    </td>
+    <td width="38%" align="center"><img src="docs/images/watch.webp" width="270" alt="nginx stopped on web-1. After a tap on Restart all 8 servers are fine again"></td>
+  </tr>
+</table>
 
-Checks run about every 15 minutes, because Android does not allow more often in the background. To save the battery it can also wait longer. This is a quick look from your phone, not a replacement for monitoring that never sleeps.
+> [!NOTE]
+> Checks run about every 15 minutes, because Android does not allow more often in the background. To save the battery it can also wait longer. This is a quick look from your phone, not a replacement for monitoring that never sleeps.
 
 ## Install
 
