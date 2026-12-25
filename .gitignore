@@ -19,7 +19,7 @@ captures/
 
 # Local machine settings
 local.properties
-/rust/.cargo/
+/rust/.cargo/config.toml
 
 # Signing keys and secrets
 *.jks
