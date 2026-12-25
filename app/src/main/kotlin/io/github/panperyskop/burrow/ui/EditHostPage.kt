@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -146,11 +145,15 @@ fun EditHostPage(place: EditHostPlace) {
         }
         heading("How it looks")
         item {
+            val feel = rememberFeel()
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 HostPalette.forEachIndexed { i, c ->
                     val whole = c or 0xFF000000.toInt()
                     Box(
-                        Modifier.size(48.dp).clickable(onClickLabel = "Choose this colour") { color = whole }.semantics { contentDescription = ColourNames.getOrElse(i) { "Colour" } },
+                        Modifier.size(48.dp).clickable(onClickLabel = "Choose this colour") {
+                            if (color != whole) feel(Touch.Pick)
+                            color = whole
+                        }.semantics { contentDescription = ColourNames.getOrElse(i) { "Colour" } },
                         contentAlignment = Alignment.Center,
                     ) {
                         Badge(if (whole == color) shapeOf(old?.id ?: "new") else androidx.compose.material3.MaterialShapes.Circle, if (whole == color) 46.dp else 32.dp, Color(whole), Color.White)

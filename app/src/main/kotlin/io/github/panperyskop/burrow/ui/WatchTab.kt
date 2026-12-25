@@ -16,8 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -75,7 +73,7 @@ fun WatchTab(inside: PaddingValues) {
         }
         check()
     }
-    PullToRefreshBox(doing.busy, check, Modifier.fillMaxSize()) {
+    Pull(doing.busy, check, Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = inside.calculateBottomPadding() + 20.dp),
@@ -275,10 +273,12 @@ fun AppPage(id: String) {
 @Composable
 private fun WorkSheet(work: Work, onClose: () -> Unit) {
     var state by remember { mutableStateOf(work.state()) }
+    val feel = rememberFeel()
     LaunchedEffect(work) {
         while (!state.done) {
             delay(250)
             state = withContext(Dispatchers.IO) { work.state() }
+            if (state.done) feel(if (state.error == null) Touch.Good else Touch.Bad)
         }
     }
     Sheet(work.title(), { if (state.done) onClose() }) {

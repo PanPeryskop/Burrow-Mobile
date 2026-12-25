@@ -20,7 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -482,7 +481,7 @@ fun PlansPage(hostId: String) = WithHost(hostId) { host ->
                     d.items.size,
                     sub = p.command + if (p.on && p.next.isNotBlank()) "\nNext: ${p.next}" else "",
                     subLines = 4,
-                    trail = { androidx.compose.material3.Switch(p.on, { save(p.copy(on = it), p.line) }) },
+                    trail = { Switch(p.on, { save(p.copy(on = it), p.line) }) },
                 ) {
                     fresh = false
                     edit = p
@@ -502,7 +501,7 @@ private fun PlanSheet(start: Planned, fresh: Boolean, onClose: () -> Unit, onSav
     val says = remember(time) { core.burrow.explainPlan(time) }
     Sheet(if (fresh) "New task" else "Scheduled task", onClose) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            choices.forEach { c -> androidx.compose.material3.FilterChip(time == c.value, { time = c.value }, { Text(c.label) }) }
+            choices.forEach { c -> Chip(time == c.value, { time = c.value }, { Text(c.label) }) }
         }
         Field("When", time, { time = it }, mono = true, hint = says, error = if (says == null) "Burrow does not understand this time" else null)
         Field("Command", command, { command = it }, mono = true, lines = 3)

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -308,6 +307,9 @@ fun SettingsPage() {
         item { Choice(listOf(Look.System to "Like the phone", Look.Light to "Light", Look.Dark to "Dark"), c.look) { v -> core.prefs.change { it.copy(look = v) } } }
         item { Toggle("Colours from my wallpaper", c.wallpaper, 0, 2, enabled = Build.VERSION.SDK_INT >= 31) { v -> core.prefs.change { it.copy(wallpaper = v) } } }
         item { Line("Terminal colours and text size", 1, 2, sub = c.palette, trail = { Sign(R.drawable.ic_caret_right) }) { look = true } }
+        heading("Vibration")
+        item { Toggle("When I touch something", c.touch, 0, 2, sub = "Buttons, switches and gestures, and when something works or fails") { v -> core.prefs.change { it.copy(touch = v) } } }
+        item { Toggle("On keys above the keyboard", c.haptics, 1, 2) { v -> core.prefs.change { it.copy(haptics = v) } } }
         heading("Lock")
         item {
             Toggle("Ask for my fingerprint or screen lock", c.lock, 0, 3) { v ->
@@ -319,12 +321,11 @@ fun SettingsPage() {
         if (c.lock) item { Hint("Lock when you leave Burrow", Modifier.padding(top = 10.dp)) }
         if (c.lock) item { Choice(listOf(0 to "At once", 60 to "After 1 min", 300 to "After 5 min", 1800 to "After 30 min"), c.lockAfter) { v -> core.prefs.change { it.copy(lockAfter = v) } } }
         heading("Terminal")
-        item { Toggle("Keyboard without suggestions", c.plainKeyboard, 0, 6, sub = "Turn it off for swipe typing and dictation") { v -> core.prefs.change { it.copy(plainKeyboard = v) } } }
-        item { Toggle("Vibrate on keys above the keyboard", c.haptics, 1, 6) { v -> core.prefs.change { it.copy(haptics = v) } } }
-        item { Toggle("Keep connections awake", c.keepAwake, 2, 6, sub = "Stops Android from dropping them when the screen is off, uses more battery") { v -> core.prefs.change { it.copy(keepAwake = v) } } }
-        item { Toggle("Remember commands", h.rememberCommands, 3, 6, sub = "Only on this phone") { habit(h.copy(rememberCommands = it)) } }
-        item { Toggle("Suggest the rest of a command", h.suggestCommands, 4, 6) { habit(h.copy(suggestCommands = it)) } }
-        item { Toggle("Offer to open new ports", h.offerForwards, 5, 6, sub = "When a program on the server starts listening") { habit(h.copy(offerForwards = it)) } }
+        item { Toggle("Keyboard without suggestions", c.plainKeyboard, 0, 5, sub = "Turn it off for swipe typing and dictation") { v -> core.prefs.change { it.copy(plainKeyboard = v) } } }
+        item { Toggle("Keep connections awake", c.keepAwake, 1, 5, sub = "Stops Android from dropping them when the screen is off, uses more battery") { v -> core.prefs.change { it.copy(keepAwake = v) } } }
+        item { Toggle("Remember commands", h.rememberCommands, 2, 5, sub = "Only on this phone") { habit(h.copy(rememberCommands = it)) } }
+        item { Toggle("Suggest the rest of a command", h.suggestCommands, 3, 5) { habit(h.copy(suggestCommands = it)) } }
+        item { Toggle("Offer to open new ports", h.offerForwards, 4, 5, sub = "When a program on the server starts listening") { habit(h.copy(offerForwards = it)) } }
         if (h.rememberCommands) item { TextButton({ ask = Ask("Forget all commands?", "Suggestions will start from zero.", "Forget") { core.act("Forgotten") { core.burrow.forgetCommands(null) } } }) { Text("Forget remembered commands") } }
         heading("Safety")
         item { Toggle("Ask before risky commands on production", h.warnProduction, 0, 3, sub = "Like rm -rf or a reboot") { habit(h.copy(warnProduction = it)) } }

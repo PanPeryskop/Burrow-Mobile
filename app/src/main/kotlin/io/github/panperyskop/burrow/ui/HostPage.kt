@@ -20,9 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.WavyProgressIndicatorDefaults
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -140,7 +138,7 @@ fun HostPage(id: String) = WithHost(id) { host ->
         val flat = low()
         val list = rememberLazyListState()
         val away by remember { derivedStateOf { list.firstVisibleItemIndex > 0 } }
-        PullToRefreshBox(pulse.busy && pulse.value != null, pulse::reload) {
+        Pull(pulse.busy && pulse.value != null, pulse::reload) {
             LazyColumn(
                 Modifier.padding(bottom = inside.calculateBottomPadding()),
                 state = list,

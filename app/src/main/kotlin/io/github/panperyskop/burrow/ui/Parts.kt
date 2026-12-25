@@ -44,10 +44,8 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -59,15 +57,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecureTextField
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -207,7 +202,7 @@ fun Sign(@DrawableRes id: Int, label: String? = null, modifier: Modifier = Modif
 
 @Composable
 fun Tap(@DrawableRes id: Int, label: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    IconButton(onClick, modifier, enabled = enabled) { Sign(id, label) }
+    IconButton(rememberFeel().tap(onClick), modifier, enabled = enabled) { Sign(id, label) }
 }
 
 @Composable
@@ -256,7 +251,7 @@ fun Page(
         }
         val top = Modifier.padding(top = inside.calculateTopPadding(), start = inside.start(), end = inside.end()).fillMaxSize()
         if (onRefresh != null) {
-            PullToRefreshBox(refreshing, onRefresh, top) { body() }
+            Pull(refreshing, onRefresh, top) { body() }
         } else {
             Box(top) { body() }
         }
@@ -308,7 +303,7 @@ fun Line(
     val under: (@Composable () -> Unit)? = sub?.takeIf { it.isNotBlank() }?.let { { Text(it, maxLines = subLines, overflow = TextOverflow.Ellipsis) } }
     if (onClick != null) {
         SegmentedListItem(
-            onClick = onClick,
+            onClick = rememberFeel().tap(onClick),
             shapes = shapes,
             modifier = modifier,
             leadingContent = lead,
@@ -334,8 +329,9 @@ fun Line(
 @Composable
 fun Toggle(title: String, on: Boolean, index: Int, count: Int, sub: String? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val shapes = ListItemDefaults.segmentedShapes(index, count)
+    val flip = rememberFeel().flip(onChange)
     SegmentedListItem(
-        onClick = { onChange(!on) },
+        onClick = { flip(!on) },
         shapes = shapes,
         modifier = Modifier.semantics { role = Role.Switch },
         enabled = enabled,
@@ -347,6 +343,7 @@ fun Toggle(title: String, on: Boolean, index: Int, count: Int, sub: String? = nu
 
 @Composable
 fun <T> Choice(options: List<Pair<T, String>>, chosen: T, modifier: Modifier = Modifier, onChoose: (T) -> Unit) {
+    val feel = rememberFeel()
     Row(
         modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -354,7 +351,10 @@ fun <T> Choice(options: List<Pair<T, String>>, chosen: T, modifier: Modifier = M
         options.forEachIndexed { i, (value, label) ->
             ToggleButton(
                 checked = value == chosen,
-                onCheckedChange = { onChoose(value) },
+                onCheckedChange = {
+                    if (value != chosen) feel(Touch.Pick)
+                    onChoose(value)
+                },
                 modifier = Modifier.semantics { role = Role.RadioButton },
                 shapes = when (i) {
                     0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
@@ -652,7 +652,7 @@ private val LocalInCard = androidx.compose.runtime.staticCompositionLocalOf { fa
 @Composable
 fun Card(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.surfaceContainer, shape: Shape = MaterialTheme.shapes.large, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) = androidx.compose.runtime.CompositionLocalProvider(LocalInCard provides true) {
     val body = @Composable { Column(Modifier.fillMaxWidth().animateContentSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content) }
-    if (onClick != null) Surface(onClick, modifier.fillMaxWidth(), color = color, shape = shape) { body() } else Surface(modifier.fillMaxWidth(), color = color, shape = shape) { body() }
+    if (onClick != null) Surface(rememberFeel().tap(onClick), modifier.fillMaxWidth(), color = color, shape = shape) { body() } else Surface(modifier.fillMaxWidth(), color = color, shape = shape) { body() }
 }
 
 @Composable
@@ -680,5 +680,5 @@ fun rememberTick(every: Long): Int {
 
 @Composable
 fun AddButton(text: String, @DrawableRes icon: Int = R.drawable.ic_plus, onClick: () -> Unit) {
-    androidx.compose.material3.SmallExtendedFloatingActionButton(text = { Text(text) }, icon = { Sign(icon, text) }, onClick = onClick)
+    androidx.compose.material3.SmallExtendedFloatingActionButton(text = { Text(text) }, icon = { Sign(icon, text) }, onClick = rememberFeel().tap(onClick))
 }

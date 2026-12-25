@@ -39,7 +39,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -87,6 +86,7 @@ import io.github.panperyskop.burrow.terminal.TerminalView
 import io.github.panperyskop.burrow.terminal.paletteOf
 import io.github.panperyskop.burrow.ui.theme.Mono
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -287,6 +287,7 @@ private fun TerminalRoom(session: Session, host: HostItem, all: List<Session>) {
                     desk.view = view
                     view.palette = palette
                     view.plainKeyboard = choices.plainKeyboard
+                    view.touch = choices.touch
                     view.searching = searching || link is Link.Closed
                     view.keepScreenOn = link == Link.Connected
                     view.setFont(choices.fontSize)
@@ -306,7 +307,7 @@ private fun TerminalRoom(session: Session, host: HostItem, all: List<Session>) {
         }
         suggestion?.takeIf { desk.selection == null && it.isNotEmpty() }?.let { rest ->
             Surface(
-                onClick = { desk.type(rest, null) },
+                onClick = rememberFeel().tap { desk.type(rest, null) },
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp).widthIn(max = 480.dp),
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.primaryContainer,
@@ -440,7 +441,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlay(session: Session
     val core = LocalCore.current
     val colors = MaterialTheme.colorScheme
     AnimatedVisibility(back > 0 && desk.selection == null, Modifier.align(Alignment.BottomEnd).padding(12.dp)) {
-        Surface(onClick = { desk.scrollTo(0) }, shape = MaterialTheme.shapes.large, color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
+        Surface(onClick = rememberFeel().tap { desk.scrollTo(0) }, shape = MaterialTheme.shapes.large, color = colors.primaryContainer, contentColor = colors.onPrimaryContainer) {
             Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { Sign(R.drawable.ic_arrow_down, "To the newest line") }
         }
     }
@@ -826,8 +827,10 @@ fun TerminalLook() {
     val core = LocalCore.current
     val choices by core.prefs.choices.collectAsStateWithLifecycle()
     Text("Text size ${"%.0f".format(choices.fontSize)}", style = MaterialTheme.typography.titleSmall)
+    val feel = rememberFeel()
     val size = remember { SliderState(choices.fontSize, trackRange = 7f..28f) }
     Slider(size, onValueChange = { v ->
+        if (v.roundToInt() != size.value.roundToInt()) feel(Touch.Step)
         size.value = v
         core.prefs.change { it.copy(fontSize = v) }
     })
@@ -837,7 +840,10 @@ fun TerminalLook() {
                 pair.forEach { p ->
                     val on = p.name == choices.palette
                     Surface(
-                        onClick = { core.prefs.change { it.copy(palette = p.name) } },
+                        onClick = {
+                            if (!on) feel(Touch.Pick)
+                            core.prefs.change { it.copy(palette = p.name) }
+                        },
                         modifier = Modifier.weight(1f),
                         shape = if (on) MaterialTheme.shapes.extraLarge else MaterialTheme.shapes.medium,
                         color = Color(p.back),

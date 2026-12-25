@@ -10,13 +10,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -224,7 +222,7 @@ private fun NewUser(onClose: () -> Unit, onDone: (AccessStep) -> Unit) {
         Field("Public key", key, { key = it }, mono = true, lines = 3, placeholder = "ssh-ed25519 ...", hint = "They log in with it, no password is set")
         keys.takeIf { it.isNotEmpty() }?.let { list ->
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                list.forEach { k -> androidx.compose.material3.FilterChip(key == k.publicKey, { key = k.publicKey }, { Text(k.name) }) }
+                list.forEach { k -> Chip(key == k.publicKey, { key = k.publicKey }, { Text(k.name) }) }
             }
         }
         Toggle("Admin", admin, 0, 1, sub = "Can do everything with sudo") { admin = it }
@@ -383,6 +381,7 @@ private fun Sheetlike(rows: DbRows, sort: String? = null, down: Boolean = false,
     }
     val style = MaterialTheme.typography.bodySmall.copy(fontFamily = Mono)
     val colors = MaterialTheme.colorScheme
+    val feel = rememberFeel()
     Column(Modifier.fillMaxWidth().background(colors.surfaceContainer, MaterialTheme.shapes.medium).horizontalScroll(rememberScrollState()).padding(6.dp)) {
         Row {
             rows.head.forEachIndexed { c, name ->
@@ -392,7 +391,7 @@ private fun Sheetlike(rows: DbRows, sort: String? = null, down: Boolean = false,
             }
         }
         rows.rows.forEachIndexed { r, row ->
-            Row(Modifier.background(if (r % 2 == 0) colors.surfaceContainerHigh else Color.Transparent, MaterialTheme.shapes.small).clickable { open = row }) {
+            Row(Modifier.background(if (r % 2 == 0) colors.surfaceContainerHigh else Color.Transparent, MaterialTheme.shapes.small).clickable(onClick = feel.tap { open = row })) {
                 row.forEachIndexed { c, value ->
                     Text(value ?: "null", Modifier.width(widths[c]).padding(horizontal = 8.dp, vertical = 9.dp), style = style, maxLines = 1, overflow = TextOverflow.Ellipsis, color = if (value == null) colors.outline else colors.onSurface)
                 }

@@ -15,6 +15,7 @@ data class Choices(
     val palette: String = "Burrow",
     val keepAwake: Boolean = true,
     val haptics: Boolean = true,
+    val touch: Boolean = true,
     val plainKeyboard: Boolean = true,
     val lock: Boolean = false,
     val lockAfter: Int = 60,
@@ -39,6 +40,7 @@ class Prefs(context: Context) {
             putString("palette", next.palette)
             putBoolean("keepAwake", next.keepAwake)
             putBoolean("haptics", next.haptics)
+            putBoolean("touch", next.touch)
             putBoolean("plainKeyboard", next.plainKeyboard)
             putBoolean("lock", next.lock)
             putInt("lockAfter", next.lockAfter)
@@ -58,6 +60,7 @@ class Prefs(context: Context) {
             palette = store.getString("palette", d.palette) ?: d.palette,
             keepAwake = store.getBoolean("keepAwake", d.keepAwake),
             haptics = store.getBoolean("haptics", d.haptics),
+            touch = store.getBoolean("touch", d.touch),
             plainKeyboard = store.getBoolean("plainKeyboard", d.plainKeyboard),
             lock = store.getBoolean("lock", d.lock),
             lockAfter = store.getInt("lockAfter", d.lockAfter),

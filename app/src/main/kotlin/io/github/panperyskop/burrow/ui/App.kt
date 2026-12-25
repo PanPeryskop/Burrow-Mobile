@@ -62,6 +62,12 @@ fun App(errand: MutableStateFlow<Errand?>) {
     var passed by rememberSaveable { mutableStateOf(!choices.lock) }
     var left by rememberSaveable { mutableLongStateOf(0L) }
     val places = rememberSaveableStateHolder()
+    val feel = rememberFeel()
+    val locked = remember { mutableStateOf(false) }
+    LaunchedEffect(door) {
+        if (door == Door.Open && locked.value) feel(Touch.Good)
+        locked.value = door is Door.Password
+    }
     var patience by rememberSaveable { mutableLongStateOf(0L) }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
         val now = SystemClock.elapsedRealtime()
@@ -95,10 +101,12 @@ private fun Messages(modifier: Modifier) {
     val core = LocalCore.current
     val host = remember { SnackbarHostState() }
     val bad = remember { mutableStateOf(false) }
+    val feel = rememberFeel()
     LaunchedEffect(Unit) {
         core.said.collect { note ->
             host.currentSnackbarData?.dismiss()
             bad.value = !note.good
+            feel(if (note.good) Touch.Good else Touch.Bad)
             val long = note.text.length > 70 || !note.good
             val answer = host.showSnackbar(note.text, withDismissAction = long, duration = if (long) SnackbarDuration.Long else SnackbarDuration.Short)
             if (answer == SnackbarResult.Dismissed) bad.value = false

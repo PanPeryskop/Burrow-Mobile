@@ -31,7 +31,6 @@ import androidx.compose.material3.Badge as CountBadge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationItemIconPosition
 import androidx.compose.material3.Scaffold
@@ -39,7 +38,6 @@ import androidx.compose.material3.ShortNavigationBar
 import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,9 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -108,7 +104,7 @@ private fun Destination(now: Tab, tab: Tab, label: String, icon: Int, onTab: (Ta
     val colors = MaterialTheme.colorScheme
     ShortNavigationBarItem(
         selected = now == tab,
-        onClick = { onTab(tab) },
+        onClick = rememberFeel().tap { onTab(tab) },
         icon = {
             BadgedBox(badge = {
                 if (count > 0) {
@@ -164,7 +160,7 @@ private fun Finder(text: String, onChange: (String) -> Unit) {
                 if (text.isNotEmpty()) Tap(R.drawable.ic_x, "Clear") { onChange("") }
             }
         }
-        FilledIconButton({ nav.go(EditHostPlace()) }, Modifier.size(56.dp), shape = MaterialTheme.shapes.large) { Sign(R.drawable.ic_plus, "Add a server", size = 24.dp) }
+        FilledIconButton(rememberFeel().tap { nav.go(EditHostPlace()) }, Modifier.size(56.dp), shape = MaterialTheme.shapes.large) { Sign(R.drawable.ic_plus, "Add a server", size = 24.dp) }
     }
 }
 
@@ -190,7 +186,7 @@ fun say(hosts: List<HostItem>, problems: List<ProblemItem>, watching: Boolean, s
 private fun Servers(search: String, inside: PaddingValues, onClear: () -> Unit, onWatch: () -> Unit) {
     val core = LocalCore.current
     val nav = LocalNav.current
-    val haptic = LocalHapticFeedback.current
+    val feel = rememberFeel()
     val hosts by core.hosts.collectAsStateWithLifecycle()
     val sessions by core.sessions.all.collectAsStateWithLifecycle()
     val problems by core.problems.collectAsStateWithLifecycle()
@@ -277,11 +273,9 @@ private fun Servers(search: String, inside: PaddingValues, onClear: () -> Unit, 
                     Column(
                         Modifier.clip(MaterialTheme.shapes.large).combinedClickable(
                             onLongClickLabel = "Open a terminal",
-                            onLongClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                nav.terminal(h.id)
-                            },
-                        ) { nav.go(HostPlace(h.id)) }.padding(vertical = 10.dp, horizontal = 2.dp).fillMaxWidth(),
+                            onLongClick = { nav.terminal(h.id) },
+                            onClick = feel.tap { nav.go(HostPlace(h.id)) },
+                        ).padding(vertical = 10.dp, horizontal = 2.dp).fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {

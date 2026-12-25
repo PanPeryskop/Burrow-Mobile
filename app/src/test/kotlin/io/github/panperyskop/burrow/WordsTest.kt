@@ -4,6 +4,8 @@ import io.github.panperyskop.burrow.core.ProblemItem
 import io.github.panperyskop.burrow.core.ProblemKind
 import io.github.panperyskop.burrow.terminal.commonStart
 import io.github.panperyskop.burrow.terminal.letters
+import io.github.panperyskop.burrow.ui.Touch
+import io.github.panperyskop.burrow.ui.code
 import io.github.panperyskop.burrow.ui.nearby
 import io.github.panperyskop.burrow.ui.say
 import org.junit.Assert.assertEquals
@@ -19,6 +21,13 @@ class WordsTest {
         assertEquals(0, commonStart("", "a"))
         assertEquals(1, commonStart("a\uD83D\uDE00", "a\uD83D\uDE01"))
         assertEquals(2, letters("a\uD83D\uDE00"))
+    }
+
+    @Test
+    fun olderPhonesOnlyGetVibrationsTheyKnow() {
+        assertTrue(Touch.entries.all { it.code(29) <= 9 })
+        assertTrue(Touch.entries.all { it.code(33) <= 17 })
+        assertEquals(Touch.entries.size, Touch.entries.map { it.code(34) }.toSet().size)
     }
 
     @Test

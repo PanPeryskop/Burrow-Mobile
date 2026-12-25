@@ -18,12 +18,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -83,6 +80,7 @@ fun Gate(door: Door) {
     var busy by remember { mutableStateOf(false) }
     val finger = remember { Fingerprint(core.phoneContext) }
     var keepFinger by remember { mutableStateOf(false) }
+    val feel = rememberFeel()
 
     fun step(work: suspend () -> Unit) {
         if (busy) return
@@ -97,12 +95,17 @@ fun Gate(door: Door) {
         is Door.Password -> {
             fun byFinger() = step {
                 val password = activity?.let { a -> runCatching { finger.password(a) }.getOrNull() }
-                if (password != null && core.unlock(password) != Door.Open) finger.forget()
+                if (password != null && core.unlock(password) != Door.Open) {
+                    feel(Touch.Bad)
+                    finger.forget()
+                }
             }
 
             fun enter() = step {
                 val password = text
-                if (core.unlock(password) == Door.Open && keepFinger && activity != null) {
+                val open = core.unlock(password) == Door.Open
+                if (!open) feel(Touch.Bad)
+                if (open && keepFinger && activity != null) {
                     quietly { finger.remember(activity, password) }
                 }
             }

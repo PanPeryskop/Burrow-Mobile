@@ -24,10 +24,13 @@ import io.github.panperyskop.burrow.core.Match
 import io.github.panperyskop.burrow.core.Spot
 import io.github.panperyskop.burrow.data.Run
 import io.github.panperyskop.burrow.data.Screen
+import io.github.panperyskop.burrow.ui.Touch
+import io.github.panperyskop.burrow.ui.code
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 data class Selection(val from: Spot, val to: Spot) {
     fun ordered(): Selection = if (from.line < to.line || (from.line == to.line && from.column <= to.column)) this else Selection(to, from)
@@ -60,6 +63,7 @@ class TerminalView(context: Context, private val host: TerminalHost) : View(cont
     private var fontSize = 0f
 
     var searching = false
+    var touch = true
     var plainKeyboard = true
         set(value) {
             if (field != value) {
@@ -124,7 +128,7 @@ class TerminalView(context: Context, private val host: TerminalHost) : View(cont
 
         override fun onLongPress(e: MotionEvent) {
             if (pinch.isInProgress || grabbed != null) return
-            performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            feel(HapticFeedbackConstants.LONG_PRESS)
             selecting = true
             host.selected(host.wordAt(spotAt(e.x, e.y)))
         }
@@ -147,7 +151,9 @@ class TerminalView(context: Context, private val host: TerminalHost) : View(cont
     private val pinch = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
         override fun onScale(d: ScaleGestureDetector): Boolean {
             val now = fontSize / resources.displayMetrics.density
-            host.zoomed((now * d.scaleFactor).coerceIn(MIN_FONT, MAX_FONT))
+            val next = (now * d.scaleFactor).coerceIn(MIN_FONT, MAX_FONT)
+            if (next.roundToInt() != now.roundToInt()) feel(Touch.Step.code())
+            host.zoomed(next)
             return true
         }
     }).apply { isQuickScaleEnabled = false }
@@ -171,6 +177,10 @@ class TerminalView(context: Context, private val host: TerminalHost) : View(cont
         ascent = (cellHeight - (metrics.descent - metrics.ascent)) / 2f - metrics.ascent
         measure()
         invalidate()
+    }
+
+    private fun feel(code: Int) {
+        if (touch) performHapticFeedback(code)
     }
 
     fun showKeyboard() {
@@ -379,6 +389,7 @@ class TerminalView(context: Context, private val host: TerminalHost) : View(cont
                 if (next.from != next.to && next != now) {
                     if (next.ordered() != next) grabbed = grabbed?.let { 1 - it }
                     host.selected(next.ordered())
+                    feel(HapticFeedbackConstants.TEXT_HANDLE_MOVE)
                 }
                 val edge = cellHeight * 1.5f
                 val s = screen ?: return

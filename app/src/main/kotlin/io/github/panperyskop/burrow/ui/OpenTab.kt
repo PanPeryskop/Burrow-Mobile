@@ -16,9 +16,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -100,7 +98,7 @@ private fun SessionCard(session: Session, host: HostItem) {
         val last = (0 until s.rows).lastOrNull { s.rowText(it).isNotBlank() } ?: 0
         (maxOf(0, last - 5)..last).joinToString("\n") { s.rowText(it).trimEnd() }
     }.orEmpty()
-    Surface(onClick = { nav.go(TerminalPlace(session.id)) }, modifier = Modifier.padding(bottom = 10.dp), shape = MaterialTheme.shapes.extraLarge, color = Color(palette.back), contentColor = Color(palette.fore)) {
+    Surface(onClick = rememberFeel().tap { nav.go(TerminalPlace(session.id)) }, modifier = Modifier.padding(bottom = 10.dp), shape = MaterialTheme.shapes.extraLarge, color = Color(palette.back), contentColor = Color(palette.fore)) {
         Column {
             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Token(host, 40.dp, mood = if (link is Link.Closed) Mood.Trouble else Mood.Live)
