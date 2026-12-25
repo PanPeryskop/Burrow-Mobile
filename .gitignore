@@ -1,0 +1,81 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+/app/release/
+/app/debug/
+captures/
+.externalNativeBuild/
+.cxx/
+/rust/target/
+/app/src/main/jniLibs/
+/dist/
+*.apk
+*.aab
+*.apks
+*.aar
+*.dex
+*.hprof
+
+# Local machine settings
+local.properties
+/rust/.cargo/
+
+# Signing keys and secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+keystore.properties
+signing.properties
+google-services.json
+.env
+.env.*
+/.secrets/
+
+# Vaults and backups
+*.burrow
+vault.json
+burrow-backup*.json
+
+# Private plans, decisions and working notes
+/notes/
+/plans/
+/docs/decisions/
+/docs/plans/
+/docs/superpowers/
+/FORFUTURE.md
+/TODO.md
+
+# AI assistant files
+.claude/
+/CLAUDE.md
+CLAUDE.local.md
+/AGENTS.md
+/GEMINI.md
+/.mcp.json
+.cursor/
+.codex/
+.aider*
+
+# Helper scripts and scratch files
+*.py
+__pycache__/
+*.log
+*.tmp
+/screenshots/raw/
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
