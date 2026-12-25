@@ -46,7 +46,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The workflow runs all checks first. When they pass it builds, signs and verifies the APK and the AAB, and attaches them with SHA-256 checksums to the release.
+The workflow tests the app, also on an emulator, and at the same time builds, signs and verifies the APK and the AAB. The release with both files and their SHA-256 checksums appears only when everything passed.
 
 ## Google Play
 
