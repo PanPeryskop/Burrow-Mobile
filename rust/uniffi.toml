@@ -1,0 +1,5 @@
+[bindings.kotlin]
+package_name = "io.github.panperyskop.burrow.core"
+cdylib_name = "burrow_mobile"
+android = true
+generate_immutable_records = true
