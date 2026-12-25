@@ -46,7 +46,7 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.BURROW_KEYSTORE_BASE64 }}
         run: |
-          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::The signing key is not in the secrets yet, see docs/signing.md"; exit 1; }
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::The signing key is not in the secrets yet"; exit 1; }
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

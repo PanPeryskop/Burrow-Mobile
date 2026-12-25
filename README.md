@@ -154,8 +154,6 @@ cargo install cargo-ndk --version 4.1.2 --locked
 
 The screens are in Kotlin with Jetpack Compose. Everything about servers is in Rust, in `burrow-core`, the same library that Burrow on the computer uses. `rust/` connects the two with UniFFI.
 
-How releases are signed: [docs/signing.md](docs/signing.md).
-
 ## License
 
 [MIT](LICENSE). Fonts, icons and libraries have their own licenses, listed in the app under **Settings > Licenses** and in [licenses](licenses).

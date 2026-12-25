@@ -47,6 +47,7 @@ burrow-backup*.json
 /notes/
 /plans/
 /docs/decisions/
+/docs/signing.md
 /docs/plans/
 /docs/superpowers/
 /FORFUTURE.md
